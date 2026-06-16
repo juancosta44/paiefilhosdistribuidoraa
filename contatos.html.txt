@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato - Pai & Filhos Distribuidora</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.contato-page{
+    padding:140px 5% 80px;
+}
+
+.contato-page h1{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.contato-page p{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.contato-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.form-group textarea{
+    resize:none;
+    height:120px;
+}
+
+.btn-enviar{
+    width:100%;
+    background:#ffd700;
+    border:none;
+    padding:15px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.info{
+    margin-bottom:20px;
+}
+
+.info strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.redes{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.redes a{
+    text-decoration:none;
+    background:#111;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+.mapa{
+    margin-top:20px;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.mapa iframe{
+    width:100%;
+    height:300px;
+    border:none;
+}
+
+@media(max-width:900px){
+
+    .contato-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+
+<div class="logo">
+<h2>Pai & Filhos</h2>
+<span>Distribuidora</span>
+</div>
+
+<nav>
+<ul class="menu">
+<li><a href="index.html">Início</a></li>
+<li><a href="produtos.html">Produtos</a></li>
+<li><a href="contato.html">Contato</a></li>
+</ul>
+</nav>
+
+</div>
+</header>
+
+<section class="contato-page">
+
+<h1>Entre em Contato</h1>
+
+<p>
+Estamos prontos para atender você.
+</p>
+
+<div class="contato-grid">
+
+<!-- FORMULÁRIO -->
+
+<div class="card">
+
+<h2>Enviar Mensagem</h2>
+
+<form id="formContato">
+
+<div class="form-group">
+<input
+type="text"
+id="nome"
+placeholder="Seu nome"
+required>
+</div>
+
+<div class="form-group">
+<input
+type="tel"
+id="telefone"
+placeholder="Seu telefone"
+required>
+</div>
+
+<div class="form-group">
+<input
+type="email"
+id="email"
+placeholder="Seu e-mail">
+</div>
+
+<div class="form-group">
+<textarea
+id="mensagem"
+placeholder="Digite sua mensagem"
+required></textarea>
+</div>
+
+<button type="submit" class="btn-enviar">
+Enviar pelo WhatsApp
+</button>
+
+</form>
+
+</div>
+
+<!-- INFORMAÇÕES -->
+
+<div class="card">
+
+<h2>Informações</h2>
+
+<div class="info">
+<strong>📍 Endereço</strong>
+Rua Exemplo, 123 - Rio de Janeiro
+</div>
+
+<div class="info">
+<strong>📞 Telefone</strong>
+(21) 99999-9999
+</div>
+
+<div class="info">
+<strong>📧 E-mail</strong>
+contato@paiefilhos.com.br
+</div>
+
+<div class="info">
+<strong>🕒 Horário</strong>
+Todos os dias das 08h às 23h
+</div>
+
+<div class="redes">
+
+<a href="#">Instagram</a>
+
+<a href="#">Facebook</a>
+
+<a href="#">TikTok</a>
+
+</div>
+
+<div class="mapa">
+
+<iframe
+src="https://maps.google.com/maps?q=Rio%20de%20Janeiro&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+document
+.getElementById("formContato")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const nome =
+document.getElementById("nome").value;
+
+const telefone =
+document.getElementById("telefone").value;
+
+const email =
+document.getElementById("email").value;
+
+const mensagem =
+document.getElementById("mensagem").value;
+
+const texto =
+
+`Olá, gostaria de entrar em contato.
+
+Nome: ${nome}
+Telefone: ${telefone}
+Email: ${email}
+
+Mensagem:
+${mensagem}`;
+
+const url =
+`https://wa.me/5521993117726?text=${encodeURIComponent(texto)}`;
+
+window.open(url, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>

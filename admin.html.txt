@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Administrativo</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.admin{
+    max-width:1000px;
+    margin:120px auto;
+    padding:20px;
+}
+
+.form-admin{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+    margin-bottom:30px;
+}
+
+.form-admin input{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+}
+
+.form-admin button{
+    background:#ffd700;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.tabela{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+.excluir{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="admin">
+
+<h1>Painel de Produtos</h1>
+
+<div class="form-admin">
+
+<input type="text" id="nome" placeholder="Nome do Produto">
+
+<input type="text" id="descricao" placeholder="Descrição">
+
+<input type="number" id="preco" placeholder="Preço">
+
+<input type="text" id="imagem" placeholder="URL da Imagem">
+
+<button onclick="adicionarProduto()">
+Adicionar Produto
+</button>
+
+</div>
+
+<div class="tabela">
+
+<table>
+
+<thead>
+<tr>
+<th>Produto</th>
+<th>Preço</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody id="listaProdutos"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let produtos =
+JSON.parse(localStorage.getItem("produtos")) || [];
+
+function salvar(){
+    localStorage.setItem(
+        "produtos",
+        JSON.stringify(produtos)
+    );
+}
+
+function renderizar(){
+
+    const lista =
+    document.getElementById("listaProdutos");
+
+    lista.innerHTML = "";
+
+    produtos.forEach((produto,index)=>{
+
+        lista.innerHTML += `
+        <tr>
+            <td>${produto.nome}</td>
+            <td>R$ ${produto.preco}</td>
+            <td>
+                <button
+                class="excluir"
+                onclick="remover(${index})">
+                Excluir
+                </button>
+            </td>
+        </tr>
+        `;
+
+    });
+
+}
+
+function adicionarProduto(){
+
+    produtos.push({
+
+        nome:
+        document.getElementById("nome").value,
+
+        descricao:
+        document.getElementById("descricao").value,
+
+        preco:
+        document.getElementById("preco").value,
+
+        imagem:
+        document.getElementById("imagem").value
+
+    });
+
+    salvar();
+    renderizar();
+
+}
+
+function remover(index){
+
+    produtos.splice(index,1);
+
+    salvar();
+    renderizar();
+
+}
+
+renderizar();
+
+</script>
+
+</body>
+</html>

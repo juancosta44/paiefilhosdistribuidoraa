@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos - Pai & Filhos Distribuidora</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.produtos-page{
+    padding:140px 5% 80px;
+}
+
+.produtos-page h1{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.produtos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.produto{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+.produto img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.produto-info{
+    padding:20px;
+}
+
+.produto-info h3{
+    margin-bottom:10px;
+}
+
+.preco{
+    color:#0a8f32;
+    font-size:24px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.btn-comprar{
+    width:100%;
+    border:none;
+    cursor:pointer;
+    background:#ffd700;
+    padding:14px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.carrinho{
+    position:fixed;
+    top:100px;
+    right:20px;
+    width:320px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    z-index:999;
+}
+
+.carrinho h3{
+    margin-bottom:15px;
+}
+
+.item-carrinho{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.total{
+    margin-top:15px;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.btn-whatsapp{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    text-decoration:none;
+    background:#25d366;
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+@media(max-width:900px){
+
+    .carrinho{
+        position:static;
+        width:100%;
+        margin-bottom:30px;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+
+<div class="logo">
+<h2>Pai & Filhos</h2>
+<span>Distribuidora</span>
+</div>
+
+<nav>
+<ul class="menu">
+<li><a href="index.html">Início</a></li>
+<li><a href="produtos.html">Produtos</a></li>
+<li><a href="contato.html">Contato</a></li>
+</ul>
+</nav>
+
+</div>
+</header>
+
+<section class="produtos-page">
+
+<div class="carrinho">
+
+<h3>🛒 Carrinho</h3>
+
+<div id="itensCarrinho"></div>
+
+<div class="total">
+Total: R$ <span id="total">0</span>
+</div>
+
+<a
+id="pedidoWhatsapp"
+class="btn-whatsapp"
+target="_blank"
+href="#"
+>
+Finalizar Pedido
+</a>
+
+</div>
+
+<h1>Nossos Produtos</h1>
+
+<div class="filtros">
+
+<button onclick="filtrar('Todos')">Todos</button>
+
+<button onclick="filtrar('Cervejas')">Cervejas</button>
+
+<button onclick="filtrar('Destilados')">Destilados</button>
+
+<button onclick="filtrar('Energéticos')">Energéticos</button>
+
+<button onclick="filtrar('Refrigerantes')">Refrigerantes</button>
+
+</div>
+
+<div class="produtos-grid" id="produtosGrid"></div>
+
+<div class="produto">
+
+<img src="https://images.unsplash.com/photo-1608270586620-248524c67de9">
+
+<div class="produto-info">
+
+<h3>Heineken Long Neck</h3>
+
+<p>Cerveja Premium 330ml</p>
+
+<div class="preco">R$ 8</div>
+
+<button
+class="btn-comprar"
+onclick="adicionarCarrinho('Heineken Long Neck',8)"
+>
+Adicionar
+</button>
+
+</div>
+</div>
+
+<div class="produto">
+
+<img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a">
+
+<div class="produto-info">
+
+<h3>Red Bull</h3>
+
+<p>Energético 250ml</p>
+
+<div class="preco">R$ 12</div>
+
+<button
+class="btn-comprar"
+onclick="adicionarCarrinho('Red Bull',12)"
+>
+Adicionar
+</button>
+
+</div>
+</div>
+
+<div class="produto">
+
+<img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97">
+
+<div class="produto-info">
+
+<h3>Whisky Red Label</h3>
+
+<p>750ml</p>
+
+<div class="preco">R$ 89</div>
+
+<button
+class="btn-comprar"
+onclick="adicionarCarrinho('Whisky Red Label',89)"
+>
+Adicionar
+</button>
+
+</div>
+</div>
+
+<div class="produto">
+
+<img src="https://images.unsplash.com/photo-1554866585-cd94860890b7">
+
+<div class="produto-info">
+
+<h3>Coca-Cola 2L</h3>
+
+<p>Refrigerante</p>
+
+<div class="preco">R$ 12</div>
+
+<button
+class="btn-comprar"
+onclick="adicionarCarrinho('Coca-Cola 2L',12)"
+>
+Adicionar
+</button>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+let carrinho = [];
+let total = 0;
+
+function adicionarCarrinho(nome, preco){
+
+    carrinho.push({
+        nome,
+        preco
+    });
+
+    total += preco;
+
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho(){
+
+    const lista =
+    document.getElementById("itensCarrinho");
+
+    lista.innerHTML = "";
+
+    carrinho.forEach(item=>{
+
+        lista.innerHTML += `
+        <div class="item-carrinho">
+            <span>${item.nome}</span>
+            <span>R$ ${item.preco}</span>
+        </div>
+        `;
+
+    });
+
+    document.getElementById("total")
+    .innerText = total.toFixed(2);
+
+    let mensagem =
+    "Olá, gostaria de fazer um pedido:%0A%0A";
+
+    carrinho.forEach(item=>{
+
+        mensagem +=
+        `• ${item.nome} - R$ ${item.preco}%0A`;
+
+    });
+
+    mensagem +=
+    `%0AValor Total: R$ ${total.toFixed(2)}`;
+
+    document.getElementById("pedidoWhatsapp")
+    .href =
+    "https://wa.me/5500000000000?text=" +
+    mensagem;
+}
+
+<script>
+
+let carrinho = [];
+let total = 0;
+
+async function carregarProdutos(){
+
+    const resposta = await fetch("produtos.json");
+
+    const produtos = await resposta.json();
+
+    const grid =
+    document.getElementById("produtosGrid");
+
+    produtos.forEach(produto => {
+
+        grid.innerHTML += `
+        <div class="produto">
+
+            <img src="${produto.imagem}" alt="${produto.nome}">
+
+            <div class="produto-info">
+
+                <h3>${produto.nome}</h3>
+
+                <p>${produto.descricao}</p>
+
+                <div class="preco">
+                    R$ ${produto.preco}
+                </div>
+
+                <button
+                    class="btn-comprar"
+                    onclick="adicionarCarrinho(
+                        '${produto.nome}',
+                        ${produto.preco}
+                    )"
+                >
+                    Adicionar
+                </button>
+
+            </div>
+
+        </div>
+        `;
+
+    });
+
+}
+
+function adicionarCarrinho(nome, preco){
+
+    carrinho.push({
+        nome,
+        preco
+    });
+
+    total += preco;
+
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho(){
+
+    const lista =
+    document.getElementById("itensCarrinho");
+
+    lista.innerHTML = "";
+
+    carrinho.forEach(item => {
+
+        lista.innerHTML += `
+        <div class="item-carrinho">
+            <span>${item.nome}</span>
+            <span>R$ ${item.preco}</span>
+        </div>
+        `;
+
+    });
+
+    document.getElementById("total")
+    .innerText = total.toFixed(2);
+
+    let mensagem =
+    "Olá, gostaria de fazer um pedido:%0A%0A";
+
+    carrinho.forEach(item => {
+
+        mensagem +=
+        `• ${item.nome} - R$ ${item.preco}%0A`;
+
+    });
+
+    mensagem +=
+    `%0AValor Total: R$ ${total.toFixed(2)}`;
+
+    document.getElementById("pedidoWhatsapp")
+    .href =
+    "https://wa.me/5521999999999?text=" +
+    mensagem;
+
+}
+
+carregarProdutos();
+
+</script>
+
+</body>
+</html>
